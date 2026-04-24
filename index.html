@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chef Snack Inteligente 🍎</title>
+<meta name="description" content="Aprende a preparar snacks saludables jugando.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash" class="splash-screen">
+  <div class="splash-content">
+    <img src="" class="mascot-big-img" alt="Chef">
+    <div class="mascot-big fallback" style="display:none;">👨‍🍳</div>
+    <h1 class="splash-title">Chef Snack</h1>
+    <div class="loading-bar"><div class="loading-fill"></div></div>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <!-- TOP BAR -->
+  <header class="top-bar">
+    <div class="top-stat stat-hearts">❤️ <span id="header-health">100</span></div>
+    <div class="top-stat stat-streak">🔥 <span id="streak-count">0</span></div>
+    <div class="top-stat stat-points">⭐ <span id="header-points">0</span></div>
+  </header>
+
+  <main class="main-content">
+    <!-- HOME -->
+    <section id="screen-home" class="screen active">
+      <div class="hero-section">
+        <img src="" class="mascot-big-img" alt="Chef">
+        <div class="mascot-big fallback" style="display:none;">👨‍🍳</div>
+        <h1 class="hero-title">¡Aprende jugando!</h1>
+        <p class="hero-sub">Prepara snacks saludables para mantener tu energía en el trabajo.</p>
+        <button class="btn-primary btn-block" onclick="navigate('jugar')" id="btn-start">▶ Comenzar</button>
+      </div>
+
+      <div class="duo-section">
+        <h3 class="section-title">Tu progreso</h3>
+        <div class="progress-box">
+          <div class="prog-label">Nivel de Salud</div>
+          <div class="health-bar-wrap"><div class="health-fill" id="home-health-bar" style="width:100%"></div></div>
+        </div>
+      </div>
+
+      <div class="duo-section">
+        <h3 class="section-title">Snacks desbloqueados</h3>
+        <div class="recipes-grid" id="home-recipes-grid"></div>
+      </div>
+    </section>
+
+    <!-- JUGAR -->
+    <section id="screen-jugar" class="screen">
+      <div class="game-header">
+        <div class="lives-display" id="lives-display">❤️❤️❤️</div>
+        <div class="recipe-counter" id="recipe-counter">1 / 6</div>
+        <div class="timer-box" id="timer-box">⏱ <span id="timer-val">40</span>s</div>
+      </div>
+      <div class="timer-bar-wrap"><div class="timer-bar-fill" id="timer-bar"></div></div>
+
+      <div class="recipe-card" id="recipe-card">
+        <img src="" id="recipe-img" class="recipe-main-png" alt="Recipe">
+        <div class="recipe-emoji fallback" id="recipe-emoji" style="display:none;">🍍</div>
+        <div class="recipe-name" id="recipe-name">Cargando...</div>
+        <div class="recipe-instruction" id="recipe-instruction">Selecciona los ingredientes correctos</div>
+        <div class="correct-hint" id="correct-hint"></div>
+      </div>
+
+      <div class="drop-zone" id="drop-zone">
+        <img src="" class="bowl-png" alt="Bowl">
+        <div class="bowl-emoji fallback" style="display:none;">🥣</div>
+        <div class="drop-label">Toca los ingredientes correctos</div>
+        <div class="dropped-items" id="dropped-items"></div>
+      </div>
+
+      <div class="ingredients-tray" id="ingredients-tray"></div>
+
+      <div class="game-actions">
+        <button class="btn-secondary" onclick="clearBowl()" id="btn-clear">🗑 Limpiar</button>
+        <button class="btn-primary" style="flex:2" onclick="checkRecipe()" id="btn-check">✅ Comprobar</button>
+      </div>
+
+      <!-- OVERLAY RESULTADO -->
+      <div class="game-overlay hidden" id="game-overlay">
+        <div class="overlay-card" id="overlay-card">
+          <div class="overlay-header">
+            <div class="overlay-icon" id="overlay-icon">✅</div>
+            <div class="overlay-title" id="overlay-title">¡Excelente!</div>
+          </div>
+          <div class="overlay-stars" id="overlay-stars"></div>
+          <div class="overlay-msg" id="overlay-msg">+50 puntos</div>
+          <div class="overlay-tip" id="overlay-tip"></div>
+          <button class="btn-primary btn-block" id="btn-next">Continuar →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RETOS -->
+    <section id="screen-retos" class="screen">
+      <h2 class="page-title">Misiones</h2>
+      <div class="challenges-list" id="challenges-list"></div>
+    </section>
+
+    <!-- PERFIL -->
+    <section id="screen-perfil" class="screen">
+      <div class="profile-card">
+        <div class="profile-avatar-big" id="profile-avatar">👨‍🍳</div>
+        <h2 class="profile-name" id="profile-name">Chef Saludable</h2>
+        <p class="profile-title" id="profile-title">Aprendiz</p>
+        <button class="btn-secondary btn-sm" onclick="editProfile()">✏️ Editar Perfil</button>
+      </div>
+      <div class="stats-cards">
+        <div class="stat-box"><div class="s-val" id="p-points">0</div><div class="s-lbl">Puntos</div></div>
+        <div class="stat-box"><div class="s-val" id="p-recipes">0</div><div class="s-lbl">Snacks</div></div>
+        <div class="stat-box"><div class="s-val" id="p-streak">0</div><div class="s-lbl">Racha</div></div>
+        <div class="stat-box"><div class="s-val" id="p-badges">0</div><div class="s-lbl">Logros</div></div>
+      </div>
+      <h3 class="section-title">Logros</h3>
+      <div class="badges-grid" id="profile-badges"></div>
+      <div style="margin-top: 2rem; text-align: center;">
+        <button class="btn-secondary btn-sm" style="color: var(--red); border-color: var(--red);" onclick="resetProgress()">⚠️ Borrar Progreso</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAV (4 items — sin ranking) -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="navigate('home')" id="nav-home">
+      <span class="nav-icon">🏠</span><span class="nav-label">Inicio</span>
+    </button>
+    <button class="nav-btn" onclick="navigate('jugar')" id="nav-jugar">
+      <span class="nav-icon">🎮</span><span class="nav-label">Aprender</span>
+    </button>
+    <button class="nav-btn" onclick="navigate('retos')" id="nav-retos">
+      <span class="nav-icon">🎯</span><span class="nav-label">Misiones</span>
+    </button>
+    <button class="nav-btn" onclick="navigate('perfil')" id="nav-perfil">
+      <span class="nav-icon">👤</span><span class="nav-label">Perfil</span>
+    </button>
+  </nav>
+</div>
+
+<!-- PROFILE MODAL -->
+<div class="modal-overlay hidden" id="profile-modal">
+  <div class="modal-box">
+    <h3>Editar Perfil</h3>
+    <input type="text" id="modal-name" placeholder="Tu nombre" maxlength="20">
+    <div class="avatar-picker" id="avatar-picker"></div>
+    <button class="btn-primary btn-block" style="margin-bottom:10px" onclick="saveProfile()">Guardar</button>
+    <button class="btn-secondary btn-block" onclick="closeModal()">Cancelar</button>
+  </div>
+</div>
+
+<div class="score-popup hidden" id="score-popup">+50 ⭐</div>
+<div class="toast hidden" id="toast"></div>
+<script src="js/game.js"></script>
+</body>
+</html>
