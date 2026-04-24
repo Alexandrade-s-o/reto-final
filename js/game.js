@@ -16,7 +16,8 @@ const INGREDIENT_COLORS = {
   'pasas':     ['#CE93D8','#6A1B9A'], 'chips':    ['#FFCC02','#E65100'],
   'miel':      ['#FFE57F','#FF6F00'], 'cupcake':  ['#F8BBD9','#AD1457'],
   'aguacate':  ['#A5D6A7','#1B5E20'], 'limon':    ['#FFF9C4','#F9A825'],
-  'tostada':   ['#FFCC80','#6D4C41'], 'queso':    ['#FFF176','#F9A825']
+  'tostada':   ['#FFCC80','#6D4C41'], 'queso':    ['#FFF176','#F9A825'],
+  'avena':     ['#DCE775','#827717']
 };
 
 const RECIPE_COLORS = {
@@ -112,7 +113,8 @@ const INGREDIENTS_DB = {
   'aguacate':  { id:'aguacate',  name:'Aguacate',    emoji:'🥑' },
   'limon':     { id:'limon',     name:'Limón',       emoji:'🍋' },
   'tostada':   { id:'tostada',   name:'Tostada',     emoji:'🫓' },
-  'queso':     { id:'queso',     name:'Queso',       emoji:'🧀' }
+  'queso':     { id:'queso',     name:'Queso',       emoji:'🧀' },
+  'avena':     { id:'avena',     name:'Avena',       emoji:'🌾' }
 };
 
 const RECIPES = [
@@ -147,7 +149,7 @@ const RECIPES = [
   {
     id:'avena', name:'Palitos de Avena', emoji:'🌾',
     instruction:'Elige los ingredientes correctos',
-    correct:['granola','miel','nueces'],
+    correct:['avena','miel','nueces'],
     wrong:['chocolate','cupcake'],
     hint:'Avena, Miel, Nueces'
   },
